@@ -10,33 +10,180 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CommunityRouteImport } from './routes/community'
+import { Route as ContestsRouteImport } from './routes/contests'
+import { Route as GiftsRouteImport } from './routes/gifts'
+import { Route as LeaderboardRouteImport } from './routes/leaderboard'
+import { Route as LiveRouteImport } from './routes/live'
+import { Route as MeRouteImport } from './routes/me'
+import { Route as MessagesRouteImport } from './routes/messages'
+import { Route as MomentsRouteImport } from './routes/moments'
+import { Route as RoomsRouteImport } from './routes/rooms'
+import { Route as StoreRouteImport } from './routes/store'
+import { Route as RoomIdRouteImport } from './routes/room/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CommunityRoute = CommunityRouteImport.update({
+  id: '/community',
+  path: '/community',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContestsRoute = ContestsRouteImport.update({
+  id: '/contests',
+  path: '/contests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GiftsRoute = GiftsRouteImport.update({
+  id: '/gifts',
+  path: '/gifts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeaderboardRoute = LeaderboardRouteImport.update({
+  id: '/leaderboard',
+  path: '/leaderboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LiveRoute = LiveRouteImport.update({
+  id: '/live',
+  path: '/live',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MeRoute = MeRouteImport.update({
+  id: '/me',
+  path: '/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MessagesRoute = MessagesRouteImport.update({
+  id: '/messages',
+  path: '/messages',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MomentsRoute = MomentsRouteImport.update({
+  id: '/moments',
+  path: '/moments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoomsRoute = RoomsRouteImport.update({
+  id: '/rooms',
+  path: '/rooms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoreRoute = StoreRouteImport.update({
+  id: '/store',
+  path: '/store',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoomIdRoute = RoomIdRouteImport.update({
+  id: '/room/$id',
+  path: '/room/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/community': typeof CommunityRoute
+  '/contests': typeof ContestsRoute
+  '/gifts': typeof GiftsRoute
+  '/leaderboard': typeof LeaderboardRoute
+  '/live': typeof LiveRoute
+  '/me': typeof MeRoute
+  '/messages': typeof MessagesRoute
+  '/moments': typeof MomentsRoute
+  '/rooms': typeof RoomsRoute
+  '/store': typeof StoreRoute
+  '/room/$id': typeof RoomIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/community': typeof CommunityRoute
+  '/contests': typeof ContestsRoute
+  '/gifts': typeof GiftsRoute
+  '/leaderboard': typeof LeaderboardRoute
+  '/live': typeof LiveRoute
+  '/me': typeof MeRoute
+  '/messages': typeof MessagesRoute
+  '/moments': typeof MomentsRoute
+  '/rooms': typeof RoomsRoute
+  '/store': typeof StoreRoute
+  '/room/$id': typeof RoomIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/community': typeof CommunityRoute
+  '/contests': typeof ContestsRoute
+  '/gifts': typeof GiftsRoute
+  '/leaderboard': typeof LeaderboardRoute
+  '/live': typeof LiveRoute
+  '/me': typeof MeRoute
+  '/messages': typeof MessagesRoute
+  '/moments': typeof MomentsRoute
+  '/rooms': typeof RoomsRoute
+  '/store': typeof StoreRoute
+  '/room/$id': typeof RoomIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/community'
+    | '/contests'
+    | '/gifts'
+    | '/leaderboard'
+    | '/live'
+    | '/me'
+    | '/messages'
+    | '/moments'
+    | '/rooms'
+    | '/store'
+    | '/room/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/community'
+    | '/contests'
+    | '/gifts'
+    | '/leaderboard'
+    | '/live'
+    | '/me'
+    | '/messages'
+    | '/moments'
+    | '/rooms'
+    | '/store'
+    | '/room/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/community'
+    | '/contests'
+    | '/gifts'
+    | '/leaderboard'
+    | '/live'
+    | '/me'
+    | '/messages'
+    | '/moments'
+    | '/rooms'
+    | '/store'
+    | '/room/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CommunityRoute: typeof CommunityRoute
+  ContestsRoute: typeof ContestsRoute
+  GiftsRoute: typeof GiftsRoute
+  LeaderboardRoute: typeof LeaderboardRoute
+  LiveRoute: typeof LiveRoute
+  MeRoute: typeof MeRoute
+  MessagesRoute: typeof MessagesRoute
+  MomentsRoute: typeof MomentsRoute
+  RoomsRoute: typeof RoomsRoute
+  StoreRoute: typeof StoreRoute
+  RoomIdRoute: typeof RoomIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +195,99 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/community': {
+      id: '/community'
+      path: '/community'
+      fullPath: '/community'
+      preLoaderRoute: typeof CommunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contests': {
+      id: '/contests'
+      path: '/contests'
+      fullPath: '/contests'
+      preLoaderRoute: typeof ContestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gifts': {
+      id: '/gifts'
+      path: '/gifts'
+      fullPath: '/gifts'
+      preLoaderRoute: typeof GiftsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/leaderboard': {
+      id: '/leaderboard'
+      path: '/leaderboard'
+      fullPath: '/leaderboard'
+      preLoaderRoute: typeof LeaderboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/live': {
+      id: '/live'
+      path: '/live'
+      fullPath: '/live'
+      preLoaderRoute: typeof LiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/me': {
+      id: '/me'
+      path: '/me'
+      fullPath: '/me'
+      preLoaderRoute: typeof MeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/messages': {
+      id: '/messages'
+      path: '/messages'
+      fullPath: '/messages'
+      preLoaderRoute: typeof MessagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/moments': {
+      id: '/moments'
+      path: '/moments'
+      fullPath: '/moments'
+      preLoaderRoute: typeof MomentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rooms': {
+      id: '/rooms'
+      path: '/rooms'
+      fullPath: '/rooms'
+      preLoaderRoute: typeof RoomsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/store': {
+      id: '/store'
+      path: '/store'
+      fullPath: '/store'
+      preLoaderRoute: typeof StoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/room/$id': {
+      id: '/room/$id'
+      path: '/room/$id'
+      fullPath: '/room/$id'
+      preLoaderRoute: typeof RoomIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CommunityRoute: CommunityRoute,
+  ContestsRoute: ContestsRoute,
+  GiftsRoute: GiftsRoute,
+  LeaderboardRoute: LeaderboardRoute,
+  LiveRoute: LiveRoute,
+  MeRoute: MeRoute,
+  MessagesRoute: MessagesRoute,
+  MomentsRoute: MomentsRoute,
+  RoomsRoute: RoomsRoute,
+  StoreRoute: StoreRoute,
+  RoomIdRoute: RoomIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
