@@ -6,6 +6,8 @@ void useState; void toast; void RoomGrid; void rooms; void avatarUrl; void Card;
 
 export const Route = createFileRoute("/community")({
   head: () => ({ meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     { title: "المجتمع — جولي" }, { name: "description", content: "تواصل مع أعضاء مجتمع جولي." },
     { property: "og:title", content: "المجتمع — جولي" }, { property: "og:description", content: "تواصل مع أعضاء مجتمع جولي." },
   ] }),

@@ -6,6 +6,8 @@ void useState; void toast; void RoomGrid; void rooms; void avatarUrl; void Card;
 
 export const Route = createFileRoute("/contests")({
   head: () => ({ meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     { title: "المسابقات — جولي" }, { name: "description", content: "مسابقات حصرية وجوائز قيمة." },
     { property: "og:title", content: "المسابقات — جولي" }, { property: "og:description", content: "مسابقات حصرية وجوائز قيمة." },
   ] }),

@@ -20,6 +20,8 @@ import { Route as MessagesRouteImport } from './routes/messages'
 import { Route as MomentsRouteImport } from './routes/moments'
 import { Route as RoomsRouteImport } from './routes/rooms'
 import { Route as StoreRouteImport } from './routes/store'
+import { Route as PrivateRoomUserIdRouteImport } from './routes/private-room.$userId'
+import { Route as ProfileUserIdRouteImport } from './routes/profile.$userId'
 import { Route as RoomIdRouteImport } from './routes/room/$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -77,6 +79,16 @@ const StoreRoute = StoreRouteImport.update({
   path: '/store',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivateRoomUserIdRoute = PrivateRoomUserIdRouteImport.update({
+  id: '/private-room/$userId',
+  path: '/private-room/$userId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileUserIdRoute = ProfileUserIdRouteImport.update({
+  id: '/profile/$userId',
+  path: '/profile/$userId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RoomIdRoute = RoomIdRouteImport.update({
   id: '/room/$id',
   path: '/room/$id',
@@ -95,6 +107,8 @@ export interface FileRoutesByFullPath {
   '/moments': typeof MomentsRoute
   '/rooms': typeof RoomsRoute
   '/store': typeof StoreRoute
+  '/private-room/$userId': typeof PrivateRoomUserIdRoute
+  '/profile/$userId': typeof ProfileUserIdRoute
   '/room/$id': typeof RoomIdRoute
 }
 export interface FileRoutesByTo {
@@ -109,6 +123,8 @@ export interface FileRoutesByTo {
   '/moments': typeof MomentsRoute
   '/rooms': typeof RoomsRoute
   '/store': typeof StoreRoute
+  '/private-room/$userId': typeof PrivateRoomUserIdRoute
+  '/profile/$userId': typeof ProfileUserIdRoute
   '/room/$id': typeof RoomIdRoute
 }
 export interface FileRoutesById {
@@ -124,6 +140,8 @@ export interface FileRoutesById {
   '/moments': typeof MomentsRoute
   '/rooms': typeof RoomsRoute
   '/store': typeof StoreRoute
+  '/private-room/$userId': typeof PrivateRoomUserIdRoute
+  '/profile/$userId': typeof ProfileUserIdRoute
   '/room/$id': typeof RoomIdRoute
 }
 export interface FileRouteTypes {
@@ -140,6 +158,8 @@ export interface FileRouteTypes {
     | '/moments'
     | '/rooms'
     | '/store'
+    | '/private-room/$userId'
+    | '/profile/$userId'
     | '/room/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -154,6 +174,8 @@ export interface FileRouteTypes {
     | '/moments'
     | '/rooms'
     | '/store'
+    | '/private-room/$userId'
+    | '/profile/$userId'
     | '/room/$id'
   id:
     | '__root__'
@@ -168,6 +190,8 @@ export interface FileRouteTypes {
     | '/moments'
     | '/rooms'
     | '/store'
+    | '/private-room/$userId'
+    | '/profile/$userId'
     | '/room/$id'
   fileRoutesById: FileRoutesById
 }
@@ -183,6 +207,8 @@ export interface RootRouteChildren {
   MomentsRoute: typeof MomentsRoute
   RoomsRoute: typeof RoomsRoute
   StoreRoute: typeof StoreRoute
+  PrivateRoomUserIdRoute: typeof PrivateRoomUserIdRoute
+  ProfileUserIdRoute: typeof ProfileUserIdRoute
   RoomIdRoute: typeof RoomIdRoute
 }
 
@@ -265,6 +291,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StoreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/private-room/$userId': {
+      id: '/private-room/$userId'
+      path: '/private-room/$userId'
+      fullPath: '/private-room/$userId'
+      preLoaderRoute: typeof PrivateRoomUserIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile/$userId': {
+      id: '/profile/$userId'
+      path: '/profile/$userId'
+      fullPath: '/profile/$userId'
+      preLoaderRoute: typeof ProfileUserIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/room/$id': {
       id: '/room/$id'
       path: '/room/$id'
@@ -287,6 +327,8 @@ const rootRouteChildren: RootRouteChildren = {
   MomentsRoute: MomentsRoute,
   RoomsRoute: RoomsRoute,
   StoreRoute: StoreRoute,
+  PrivateRoomUserIdRoute: PrivateRoomUserIdRoute,
+  ProfileUserIdRoute: ProfileUserIdRoute,
   RoomIdRoute: RoomIdRoute,
 }
 export const routeTree = rootRouteImport

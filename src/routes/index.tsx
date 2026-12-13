@@ -8,6 +8,8 @@ import crown from "@/assets/crown.jpg.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "جولي — عالم ترفيهي اجتماعي فاخر" },
       { name: "description", content: "غرف صوتية مباشرة، هدايا فاخرة ومسابقات حصرية في جولي." },
       { property: "og:title", content: "جولي Goly Live Social" },
@@ -21,7 +23,7 @@ const actions = [
   { label: "المجتمع", Icon: Users, to: "/community" as const },
   { label: "المتجر", Icon: Gem, to: "/store" as const },
   { label: "الغرف المباشرة", Icon: Mic, to: "/live" as const, live: true },
-  { label: "المتصدرين", Icon: BarChart3, to: "/leaderboard" as const },
+  { label: "التصنيفات", Icon: BarChart3, to: "/leaderboard" as const },
   { label: "المسابقات", Icon: Trophy, to: "/contests" as const },
 ];
 function Index() {

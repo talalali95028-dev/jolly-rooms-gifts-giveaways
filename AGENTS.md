@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Page architecture
+- Keep reference-inspired store, rankings, and personal-room screens on independent public routes with shared royal styling; this preserves direct links without duplicating navigation.
+- Personal-room URLs use a member identifier and open from that member's profile; frontend sample members are not authenticated owners and must never be used to authorize real broadcasts or purchases.
+- Keep payment, audio broadcast, and gift-delivery previews explicitly non-transactional until their services are connected; no UI interaction should claim a real purchase or transmission.

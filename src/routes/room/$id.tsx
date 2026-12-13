@@ -10,6 +10,8 @@ export const Route = createFileRoute("/room/$id")({
     return room;
   },
   head: ({ loaderData }) => ({ meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     { title: `${loaderData?.name ?? "غرفة"} — جولي` },
     { name: "description", content: "غرفة صوتية مباشرة في جولي." },
     { property: "og:title", content: `${loaderData?.name ?? "غرفة"} — جولي` },

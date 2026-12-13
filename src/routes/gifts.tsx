@@ -6,6 +6,8 @@ void useState; void toast; void RoomGrid; void rooms; void avatarUrl; void Card;
 
 export const Route = createFileRoute("/gifts")({
   head: () => ({ meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     { title: "الهدايا — جولي" }, { name: "description", content: "أرسل هدايا فاخرة لأصدقائك." },
     { property: "og:title", content: "الهدايا — جولي" }, { property: "og:description", content: "أرسل هدايا فاخرة لأصدقائك." },
   ] }),

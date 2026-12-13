@@ -6,6 +6,8 @@ void useState; void toast; void RoomGrid; void rooms; void avatarUrl; void Card;
 
 export const Route = createFileRoute("/moments")({
   head: () => ({ meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     { title: "اللحظات — جولي" }, { name: "description", content: "أجمل لحظات أعضاء جولي." },
     { property: "og:title", content: "اللحظات — جولي" }, { property: "og:description", content: "أجمل لحظات أعضاء جولي." },
   ] }),

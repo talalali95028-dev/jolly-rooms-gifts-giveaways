@@ -6,6 +6,8 @@ void useState; void toast; void RoomGrid; void rooms; void avatarUrl; void Card;
 
 export const Route = createFileRoute("/live")({
   head: () => ({ meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     { title: "الغرف المباشرة — جولي" }, { name: "description", content: "انضم للغرف الصوتية المباشرة الآن." },
     { property: "og:title", content: "الغرف المباشرة — جولي" }, { property: "og:description", content: "انضم للغرف الصوتية المباشرة الآن." },
   ] }),

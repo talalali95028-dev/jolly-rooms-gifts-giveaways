@@ -6,6 +6,8 @@ void useState; void toast; void RoomGrid; void rooms; void avatarUrl; void Card;
 
 export const Route = createFileRoute("/messages")({
   head: () => ({ meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     { title: "الرسائل — جولي" }, { name: "description", content: "رسائلك في جولي." },
     { property: "og:title", content: "الرسائل — جولي" }, { property: "og:description", content: "رسائلك في جولي." },
   ] }),

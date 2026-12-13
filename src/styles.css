@@ -180,3 +180,71 @@
 @utility goly-bg {
   background: radial-gradient(circle at 50% 0%, oklch(0.75 0.15 75), oklch(0.45 0.12 55) 60%, oklch(0.25 0.06 45));
 }
+
+/* Royal page design system */
+:root {
+  --royal-bg: oklch(0.16 0.03 55);
+  --royal-text: oklch(0.98 0.025 90);
+  --royal-panel: oklch(0.25 0.05 330);
+  --royal-purple: oklch(0.48 0.2 305);
+  --royal-silver: oklch(0.79 0.04 255);
+  --royal-red: oklch(0.57 0.23 27);
+  --royal-orange: oklch(0.74 0.17 62);
+  --royal-gold-fill: linear-gradient(170deg, oklch(0.98 0.12 98), oklch(0.81 0.17 85) 48%, oklch(0.66 0.14 65));
+  --royal-dark-fill: linear-gradient(155deg, oklch(0.37 0.075 65), var(--royal-bg));
+  --royal-glow: 0 0 18px oklch(0.83 0.16 82 / 35%);
+}
+@theme inline {
+  --color-royal-text: var(--royal-text);
+  --color-royal-panel: var(--royal-panel);
+  --color-royal-red: var(--royal-red);
+}
+.royal-page { min-height:100dvh; background:var(--royal-bg); color:var(--royal-text); font-family:var(--font-display); }
+.royal-phone { position:relative; max-width:448px; min-height:100dvh; margin:auto; overflow:hidden; border-inline:1px solid var(--gold-deep); background:radial-gradient(ellipse at 50% 25%, oklch(0.5 0.11 72), var(--royal-bg) 72%); }
+.royal-store { background:radial-gradient(ellipse at 50% 15%, oklch(0.33 0.075 65), transparent 35%), linear-gradient(180deg, var(--royal-bg) 0%, var(--royal-orange) 45%, oklch(0.71 0.16 53)); }
+.royal-header { display:flex; align-items:center; justify-content:space-between; padding:18px 16px 8px; position:relative; z-index:2; }
+.royal-header h1 { font-size:23px; font-weight:800; color:var(--gold); text-align:center; }
+.royal-body { position:relative; z-index:1; padding:0 14px 24px; }
+.royal-button { background:var(--royal-gold-fill); color:var(--ink); border:1px solid var(--gold); box-shadow:var(--royal-glow); border-radius:24px; font-weight:800; }
+.royal-outline { color:var(--gold); border:1px solid var(--gold-deep); background:var(--royal-dark-fill); border-radius:24px; }
+.royal-button:hover,.royal-outline:hover { filter:brightness(1.12); }
+.royal-outline[aria-pressed=true] { background:var(--royal-gold-fill); color:var(--ink); }
+.royal-red-button { background:var(--royal-red); color:var(--royal-text); border-radius:24px; font-weight:800; box-shadow:var(--royal-glow); }
+.royal-avatar { aspect-ratio:1; object-fit:cover; border:2px solid var(--gold); border-radius:50%; box-shadow:var(--royal-glow); }
+.royal-crown-banner { margin:0 auto; width:100%; height:138px; object-fit:contain; mix-blend-mode:screen; }
+.royal-store-title { margin:-9px auto 20px; width:85%; text-align:center; font-size:32px; font-weight:800; color:var(--ink); padding:2px 8px 5px; background:var(--royal-gold-fill); clip-path:polygon(0 5%,50% 0,100% 5%,95% 100%,50% 87%,5% 100%); }
+.royal-product { position:relative; text-align:center; border:1px solid var(--gold); border-radius:8px; padding:20px 5px 7px; background:linear-gradient(150deg, oklch(0.86 0.17 85 / 50%), oklch(0.66 0.17 50 / 55%)); transition:transform .15s; }
+.royal-product:hover { transform:translateY(-2px); }
+.royal-product[aria-pressed=true] { outline:2px solid var(--royal-text); box-shadow:var(--royal-glow); }
+.royal-product img { width:78px; height:72px; object-fit:contain; margin:auto; mix-blend-mode:screen; }
+.royal-bonus { position:absolute; top:0; right:7px; border-radius:0 0 6px 6px; font-size:12px; background:var(--royal-red); color:var(--royal-text); padding:0 8px; font-weight:800; }
+.royal-price { display:block; background:var(--royal-red); color:var(--royal-text); border-radius:18px; font-weight:800; font-family:Arial,sans-serif; padding:1px 4px; margin-top:4px; }
+.royal-tabs { display:flex; gap:6px; justify-content:center; margin-block:10px; }
+.royal-tabs > * { flex:1; min-width:0; padding-inline:6px; font-size:12px; }
+.royal-podium { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:end; gap:7px; direction:ltr; padding:21px 2px 17px; }
+.royal-winner { position:relative; text-align:center; padding:12px 4px; border:2px solid var(--gold); border-radius:40px 40px 8px 8px; background:linear-gradient(180deg,var(--royal-red),var(--royal-bg)); direction:rtl; }
+.royal-winner.first { padding-top:14px; padding-bottom:20px; background:linear-gradient(180deg,var(--royal-purple),var(--royal-bg)); }
+.royal-winner.second { background:linear-gradient(180deg,var(--royal-silver),oklch(0.29 0.11 265)); }
+.royal-winner .royal-avatar { width:70px; margin:auto; }
+.royal-winner.first .royal-avatar { width:83px; }
+.royal-winner-crown { position:absolute; top:-27px; right:0; left:0; color:var(--gold); margin:auto; width:46px; height:35px; filter:drop-shadow(var(--royal-glow)); }
+.royal-rank-row { display:flex; align-items:center; gap:9px; min-height:61px; background:var(--royal-panel); border:1px solid var(--gold-deep); padding:7px 12px; border-radius:8px; }
+.royal-rank-row .royal-avatar { width:44px; }
+.royal-level { display:table; background:var(--royal-purple); color:var(--royal-text); font:700 10px Arial,sans-serif; border-radius:12px; padding:2px 8px; margin-top:3px; }
+.royal-self { background:var(--royal-gold-fill); color:var(--ink); }
+.royal-dialog { border:1px solid var(--gold); background:var(--royal-bg); color:var(--royal-text); font-family:var(--font-display); }
+.royal-room-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.8; }
+.royal-room-shade { position:absolute; inset:0; background:linear-gradient(180deg,oklch(0.13 0.02 50 / 80%),transparent 25%,oklch(0.13 0.02 50 / 80%) 85%); }
+.royal-seats { position:relative; height:320px; max-width:380px; margin:25px auto 0; }
+.royal-seat { position:absolute; width:65px; text-align:center; }
+.royal-seat button { width:60px; height:60px; padding:0; border-radius:50%; overflow:hidden; border:2px solid var(--gold); box-shadow:var(--royal-glow); background:var(--royal-dark-fill); }
+.royal-seat img { width:100%; height:100%; object-fit:cover; }
+.royal-seat:nth-child(1) { top:0; right:3%; } .royal-seat:nth-child(2) { top:0; left:3%; }
+.royal-seat:nth-child(3) { top:100px; right:0; } .royal-seat:nth-child(4) { top:100px; left:0; }
+.royal-seat:nth-child(5) { top:203px; right:18%; } .royal-seat:nth-child(6) { top:203px; left:18%; }
+.royal-room-center { position:absolute; top:40px; right:22%; left:22%; text-align:center; }
+.royal-room-center img { height:105px; width:105px; margin:auto; object-fit:contain; mix-blend-mode:screen; }
+.royal-chat { background:oklch(0.22 0.05 340 / 85%); border:1px solid var(--gold-deep); border-radius:8px; padding:9px 12px; }
+.royal-room-footer { position:relative; display:flex; align-items:center; gap:7px; margin-top:15px; padding-bottom:8px; }
+@media(min-width:700px) { .royal-phone { box-shadow:var(--royal-glow); } }
+@media(prefers-reduced-motion:reduce) { .royal-product { transition:none; } }
