@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Page architecture
+- Keep phase-one motion in shared CSS and a root-mounted session intro; honor reduced motion and read session storage only in an effect to preserve SSR and internal navigation.
 - Keep reference-inspired store, rankings, and personal-room screens on independent public routes with shared royal styling; this preserves direct links without duplicating navigation.
 - Personal-room URLs use a member identifier and open from that member's profile; frontend sample members are not authenticated owners and must never be used to authorize real broadcasts or purchases.
 - Keep payment, audio broadcast, and gift-delivery previews explicitly non-transactional until their services are connected; no UI interaction should claim a real purchase or transmission.

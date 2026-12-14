@@ -4,6 +4,8 @@ import { Trophy, BarChart3, Mic, Gem, Users, Flame, ChevronLeft } from "lucide-r
 import hero from "@/assets/hero.jpg.asset.json";
 import chest from "@/assets/chest.jpg.asset.json";
 import crown from "@/assets/crown.jpg.asset.json";
+import { GolyMarquee } from "@/components/goly-marquee";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -29,35 +31,83 @@ const actions = [
 function Index() {
   return (
     <div dir="rtl" className="goly-bg min-h-screen font-display text-gold">
-      <div className="mx-auto max-w-md pb-28">
-        <img src={hero.url} alt="مرحباً بك في جولي" className="w-full" />
-        <div className="grid grid-cols-5 gap-2 px-3 -mt-2">
+      <main className="goly-home mx-auto max-w-md pb-28">
+        <div className="goly-hero">
+          <img src={hero.url} alt="مرحباً بك في جولي" className="w-full" fetchPriority="high" />
+        </div>
+        <div className="goly-actions grid grid-cols-5 gap-2 px-3">
           {actions.map(({ label, Icon, live, to }) => (
-            <Link key={label} to={to} className={`goly-tile relative flex flex-col items-center gap-1 rounded-2xl py-3 ${live ? "bg-live" : ""}`}>
-              {live && <span className="absolute top-1 rounded bg-live px-1 text-[9px] font-bold text-primary-foreground">LIVE</span>}
-              <Icon className="h-7 w-7" />
-              <span className="text-[11px] font-bold leading-tight text-center">{label}</span>
-            </Link>
+            <Button
+              asChild
+              variant="royalOutline"
+              key={label}
+              className={`goly-action goly-enter goly-tile relative flex h-auto min-w-0 flex-col items-center gap-1 whitespace-normal rounded-lg px-1 py-3 ${live ? "goly-action-live" : ""}`}
+            >
+              <Link to={to}>
+                {live && (
+                  <span className="absolute top-1 rounded bg-live px-1 text-[9px] font-bold text-primary-foreground">
+                    LIVE
+                  </span>
+                )}
+                <Icon className="goly-action-icon" />
+                <span className="text-[11px] font-bold leading-tight text-center">{label}</span>
+              </Link>
+            </Button>
           ))}
         </div>
-        <div className="goly-tile mx-3 mt-4 flex items-center justify-between rounded-full px-4 py-2">
-          <span className="flex items-center gap-2 font-bold"><Flame className="h-5 w-5 text-live" />غرف مميزة الآن</span>
-          <Link to="/rooms" className="flex items-center text-sm">عرض الكل<ChevronLeft className="h-4 w-4" /></Link>
+        <GolyMarquee />
+        <div className="goly-section-heading mx-3 mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 py-2">
+          <span className="flex min-w-0 items-center gap-2 font-bold">
+            <Flame className="h-5 w-5 shrink-0 text-live" />
+            غرف مميزة الآن
+          </span>
+          <Button asChild variant="royalOutline" className="px-2 text-sm">
+            <Link to="/rooms">
+              عرض الكل
+              <ChevronLeft className="h-4 w-4" />
+            </Link>
+          </Button>
         </div>
-        <div className="px-3 mt-3"><RoomGrid /></div>
-        <div className="grid grid-cols-2 gap-2 px-3 mt-3">
-          {[{ t: "مسابقات حصرية", s: "جوائز قيمة بانتظارك", b: "انضم الآن", img: crown.url, to: "/contests" as const }, { t: "هدايا فاخرة", s: "أرسل هديتك المميزة", b: "إرسال الآن", img: chest.url, to: "/gifts" as const }].map((p) => (
-            <div key={p.t} className="goly-tile flex items-center gap-1 rounded-2xl p-2">
-              <div className="flex-1">
+        <div className="px-3 mt-3">
+          <RoomGrid />
+        </div>
+        <div className="goly-promos grid grid-cols-2 gap-2 px-3 mt-3">
+          {[
+            {
+              t: "مسابقات حصرية",
+              s: "جوائز قيمة بانتظارك",
+              b: "انضم الآن",
+              img: crown.url,
+              to: "/contests" as const,
+            },
+            {
+              t: "هدايا فاخرة",
+              s: "أرسل هديتك المميزة",
+              b: "إرسال الآن",
+              img: chest.url,
+              to: "/gifts" as const,
+            },
+          ].map((p) => (
+            <div
+              key={p.t}
+              className="goly-tile goly-enter goly-shine goly-promo relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-1 overflow-hidden rounded-lg p-2"
+            >
+              <div className="min-w-0">
                 <h3 className="text-sm font-extrabold">{p.t}</h3>
-                <p className="text-[10px] text-gold/80">{p.s}</p>
-                <Link to={p.to} className="goly-btn mt-1 inline-block rounded-full px-3 py-1 text-[11px] font-bold">{p.b}</Link>
+                <p className="text-[11px] text-royal-text">{p.s}</p>
+                <Button asChild variant="royal" className="mt-2 px-2 text-[11px]">
+                  <Link to={p.to}>{p.b}</Link>
+                </Button>
               </div>
-              <img src={p.img} alt="" className="h-16 w-16 rounded-lg object-cover" />
+              <img
+                src={p.img}
+                alt=""
+                className="goly-promo-image h-14 w-14 shrink-0 rounded-lg object-cover"
+              />
             </div>
           ))}
         </div>
-      </div>
+      </main>
       <BottomNav />
     </div>
   );
