@@ -86,7 +86,13 @@ export function RoomGrid() {
           params={{ id: r.id }}
           className="goly-tile goly-room goly-enter goly-shine relative min-w-0 overflow-hidden rounded-lg"
         >
-          <img src={r.img} alt={r.name} className="aspect-[4/5] w-full object-cover" />
+          <img
+            src={r.img}
+            alt={r.name}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[4/5] w-full object-cover"
+          />
           <span className="absolute top-1 right-1 rounded-full bg-live px-2 text-[10px] font-bold text-primary-foreground">
             LIVE
           </span>

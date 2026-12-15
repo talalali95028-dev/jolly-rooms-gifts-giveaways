@@ -6,6 +6,7 @@ import chest from "@/assets/chest.jpg.asset.json";
 import crown from "@/assets/crown.jpg.asset.json";
 import { GolyMarquee } from "@/components/goly-marquee";
 import { Button } from "@/components/ui/button";
+import { useMotionVisibility } from "@/hooks/use-motion-visibility";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -29,9 +30,10 @@ const actions = [
   { label: "المسابقات", Icon: Trophy, to: "/contests" as const },
 ];
 function Index() {
+  const ref = useMotionVisibility<HTMLElement>(".goly-hero, .goly-section-heading");
   return (
     <div dir="rtl" className="goly-bg min-h-screen font-display text-gold">
-      <main className="goly-home mx-auto max-w-md pb-28">
+      <main ref={ref} className="goly-home mx-auto max-w-md pb-28">
         <div className="goly-hero">
           <img src={hero.url} alt="مرحباً بك في جولي" className="w-full" fetchPriority="high" />
         </div>
@@ -101,6 +103,8 @@ function Index() {
               </div>
               <img
                 src={p.img}
+                loading="lazy"
+                decoding="async"
                 alt=""
                 className="goly-promo-image h-14 w-14 shrink-0 rounded-lg object-cover"
               />

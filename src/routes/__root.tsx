@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import { Toaster } from "@/components/ui/sonner";
 import { GolyIntro } from "@/components/goly-intro";
+import { GolyMotion } from "@/components/goly-motion";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -130,8 +131,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
-      <GolyIntro />
+      <GolyIntro>
+        <GolyMotion>
+          <Outlet />
+        </GolyMotion>
+      </GolyIntro>
       <Toaster position="top-center" />
     </QueryClientProvider>
   );

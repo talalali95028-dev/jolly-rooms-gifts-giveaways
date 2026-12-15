@@ -18,6 +18,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { getMember, members, pageHead } from "@/lib/goly-pages";
 import palace from "@/assets/palace.asset.json";
 import crown from "@/assets/room-crown.asset.json";
+import { RoomAmbience } from "@/components/goly-motion";
 export const Route = createFileRoute("/private-room/$userId")({
   loader: ({ params }) => {
     const m = getMember(params.userId);
@@ -50,6 +51,7 @@ function PrivateRoom() {
       <main className="royal-phone">
         <img src={palace.url} alt="قصر ذهبي" className="royal-room-bg" />
         <div className="royal-room-shade" />
+        <RoomAmbience />
         <div className="royal-body pt-4">
           <header className="flex items-center gap-2">
             <Button asChild variant="royalOutline" size="icon" title="الملف الشخصي">
@@ -115,6 +117,7 @@ function PrivateRoom() {
                 <Button
                   variant="ghost"
                   title={`مقعد ${g.name}`}
+                  aria-pressed={seat === i}
                   onClick={() => {
                     setSeat(i);
                     setPanel("المقعد");
@@ -168,6 +171,7 @@ function PrivateRoom() {
             <Button
               variant="royalOutline"
               className="flex-1"
+              data-active={live}
               onClick={() => (owner ? setPanel("البث") : setPanel("طلب المايك"))}
             >
               {live ? <Square /> : owner ? <Play /> : <Mic />}
@@ -235,7 +239,11 @@ function PrivateRoom() {
                     </Button>
                   ))}
                 </div>
-                {selectedGift && <p>تم اختيار {selectedGift} — إرسال الهدايا غير متصل حالياً.</p>}
+                {selectedGift && (
+                  <p key={selectedGift} className="goly-reaction">
+                    تم اختيار {selectedGift} — إرسال الهدايا غير متصل حالياً.
+                  </p>
+                )}
               </>
             )}
             {panel === "الدردشة" && (
