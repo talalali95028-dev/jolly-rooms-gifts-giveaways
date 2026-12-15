@@ -248,3 +248,67 @@
 .royal-room-footer { position:relative; display:flex; align-items:center; gap:7px; margin-top:15px; padding-bottom:8px; }
 @media(min-width:700px) { .royal-phone { box-shadow:var(--royal-glow); } }
 @media(prefers-reduced-motion:reduce) { .royal-product { transition:none; } }
+
+
+/* GOLY cinematic royal entrance + restrained premium motion */
+.goly-cinematic-intro {
+  position:fixed; inset:0; z-index:100; overflow:hidden; isolation:isolate;
+  display:grid; place-items:center; color:#f8e7ad;
+  background:radial-gradient(ellipse at 50% 35%,#49301b 0%,#160e0c 48%,#050405 100%);
+  animation:goly-cinema-exit .9s ease 6.7s forwards;
+}
+.goly-cinema-stars,.goly-cinema-light { position:absolute; inset:0; pointer-events:none; }
+.goly-cinema-stars {
+  opacity:.55;
+  background-image:radial-gradient(1px 1px at 12% 22%,#fff3c2 99%,transparent),radial-gradient(2px 2px at 78% 18%,#d9b96b 99%,transparent),radial-gradient(1px 1px at 65% 62%,#fff 99%,transparent),radial-gradient(1px 1px at 28% 72%,#f7d98c 99%,transparent);
+  background-size:230px 190px; animation:goly-star-drift 18s linear infinite;
+}
+.goly-palace-hall { position:absolute; inset:0; perspective:850px; transform-style:preserve-3d; animation:goly-camera-push 6.6s cubic-bezier(.2,.65,.2,1) forwards; }
+.goly-palace-ceiling {
+  position:absolute; top:-18%; left:12%; width:76%; height:43%;
+  border:2px solid #9b7437; border-bottom:0; border-radius:50% 50% 0 0;
+  background:repeating-linear-gradient(90deg,transparent 0 11%,#d7b35b22 11.3% 11.7%),linear-gradient(180deg,#9d71352b,transparent);
+  box-shadow:0 0 35px #d4a94d22,inset 0 -20px 40px #e4bd6a16;
+}
+.goly-palace-arch { position:absolute; top:8%; bottom:13%; width:32%; border:3px solid #c49a4c88; border-bottom:0; border-radius:48% 48% 0 0; box-shadow:inset 0 0 35px #d7ac5522,0 0 24px #c99d4b22; }
+.goly-palace-arch-left { left:-12%; transform:skewY(-8deg); }
+.goly-palace-arch-right { right:-12%; transform:skewY(8deg); }
+.goly-palace-columns { position:absolute; top:15%; bottom:12%; width:22%; opacity:.8; background:repeating-linear-gradient(90deg,transparent 0 18%,#d6b36c 18.5% 19.2%,#55391d 20% 23%,transparent 24% 44%); filter:drop-shadow(0 0 9px #d7ad55aa); }
+.goly-palace-columns-left { left:0; }
+.goly-palace-columns-right { right:0; transform:scaleX(-1); }
+.goly-palace-door-frame {
+  position:absolute; left:50%; top:18%; width:min(48vw,290px); height:59%;
+  transform:translateX(-50%); border:7px double #d4ae63; border-bottom:0;
+  border-radius:50% 50% 0 0; padding:9px 9px 0;
+  background:linear-gradient(90deg,#a77c3d,#f4d88a 48%,#765126);
+  box-shadow:0 0 35px #d8ad55aa,0 0 100px #d8ad5544;
+}
+.goly-palace-door { height:100%; display:flex; gap:4px; overflow:hidden; border:2px solid #e7c879; border-bottom:0; border-radius:50% 50% 0 0; background:linear-gradient(90deg,#25140d,#795127 48%,#26150d); transform-origin:center; animation:goly-doors-open 2.1s cubic-bezier(.2,.75,.15,1) 2.15s forwards; }
+.goly-palace-door span { flex:1; border:1px solid #d7b46688; background:repeating-linear-gradient(90deg,#4a2b14 0 12px,#9b7138 13px 15px,#28160d 16px 22px); box-shadow:inset 0 0 22px #f1cd6c33; }
+.goly-palace-floor { position:absolute; left:-35%; right:-35%; bottom:-23%; height:48%; transform:rotateX(68deg); transform-origin:top; background:repeating-linear-gradient(90deg,transparent 0 9.8%,#c49a4c55 10% 10.2%),repeating-linear-gradient(0deg,#2a1a12 0 34px,#b28b4933 35px 37px); box-shadow:0 -15px 60px #d5a74b22; }
+.goly-cinema-light { z-index:2; background:radial-gradient(ellipse at 50% 53%,#ffe7a866 0%,#e8bb5c22 22%,transparent 52%); opacity:0; animation:goly-light-bloom 2.5s ease 3.9s forwards; }
+.goly-cinema-brand { z-index:3; position:relative; text-align:center; opacity:0; transform:translateY(22px) scale(.82); animation:goly-brand-reveal 1.7s cubic-bezier(.16,1,.3,1) 4.35s forwards; text-shadow:0 0 22px #f6d67b99; }
+.goly-cinema-monogram { width:72px; height:72px; margin:0 auto 8px; display:grid; place-items:center; border:2px solid #f1d17c; border-radius:22px 22px 22px 5px; transform:rotate(45deg); color:#ffe6a2; font:700 42px Georgia,serif; box-shadow:0 0 30px #d6a94e88,inset 0 0 20px #e6bd6033; }
+.goly-cinema-monogram::first-letter { transform:rotate(-45deg); }
+.goly-cinema-word { margin-top:17px; font:700 clamp(42px,12vw,76px)/1 Georgia,serif; letter-spacing:.24em; padding-left:.24em; color:#f7df9d; background:linear-gradient(180deg,#fff4c9,#d4a94e 55%,#fff0b4); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 0 16px #e6bd65aa); }
+.goly-cinema-brand p { margin-top:14px; font-size:12px; letter-spacing:.08em; color:#f3dca7; }
+.goly-cinema-skip { position:absolute; z-index:5; bottom:max(24px,env(safe-area-inset-bottom)); right:22px; padding:9px 14px; border:1px solid #d4b46b99; border-radius:99px; background:#100b0bcc; color:#f6dfa6; font:600 12px var(--font-display); backdrop-filter:blur(8px); }
+.goly-cinema-skip:hover { background:#4b351b; }
+.goly-hero-image { animation:goly-image-glow 7s ease-in-out infinite; }
+.goly-interactive-tile,.goly-promo-card,.goly-section-glow { transition:transform .35s ease,box-shadow .35s ease,filter .35s ease; }
+.goly-interactive-tile { animation:goly-soft-glow 5s ease-in-out infinite; }
+.goly-interactive-tile:hover,.goly-promo-card:hover { transform:translateY(-3px); filter:brightness(1.12); box-shadow:0 0 22px #f0c85c66,inset 0 1px #fff5; }
+.goly-section-glow { box-shadow:0 0 14px #e6bd5a44,inset 0 1px #fff4; }
+@keyframes goly-camera-push { 0%{transform:translateZ(-160px) scale(.72)} 45%{transform:translateZ(0) scale(1)} 100%{transform:translateZ(110px) scale(1.22)} }
+@keyframes goly-doors-open { to{transform:scaleX(.06);opacity:.28} }
+@keyframes goly-light-bloom { 0%{opacity:0} 55%{opacity:1} 100%{opacity:.75} }
+@keyframes goly-brand-reveal { to{opacity:1;transform:translateY(0) scale(1)} }
+@keyframes goly-cinema-exit { to{opacity:0;visibility:hidden;pointer-events:none} }
+@keyframes goly-star-drift { to{background-position:230px 190px} }
+@keyframes goly-soft-glow { 0%,100%{box-shadow:0 0 10px #e6bd5a33,inset 0 1px #fff2} 50%{box-shadow:0 0 19px #f4d77b77,inset 0 1px #fff5} }
+@keyframes goly-image-glow { 0%,100%{filter:brightness(1) saturate(1)} 50%{filter:brightness(1.08) saturate(1.08)} }
+@media(prefers-reduced-motion:reduce) {
+  .goly-cinematic-intro,.goly-palace-hall,.goly-palace-door,.goly-cinema-light,.goly-cinema-brand,.goly-hero-image,.goly-interactive-tile { animation:none!important; }
+  .goly-cinematic-intro { display:none; }
+  .goly-interactive-tile,.goly-promo-card,.goly-section-glow { transition:none; }
+}
